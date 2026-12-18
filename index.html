@@ -81,10 +81,10 @@
       <h2 style="margin-top:26px">固件信息</h2>
       <table class="meta">
         <tr><th>系统名</th><td>页屿 PageIsle</td></tr>
-        <tr><th>版本号</th><td>页屿系统 1.16.70（上游 0.3.3-rc99）</td></tr>
-        <tr><th>应用镜像</th><td>4,090,640 字节</td></tr>
-        <tr><th>ota_0 余量</th><td>103,664 字节（2.47%）</td></tr>
-        <tr><th>sha256</th><td><code>2b7d3750b6f1143c5a52070a6ff2c2126445ce8c07cab2ca2695376a376c88f0</code></td></tr>
+        <tr><th>版本号</th><td>页屿系统 1.16.72（上游 0.3.3-rc99）</td></tr>
+        <tr><th>应用镜像</th><td>4,087,104 字节</td></tr>
+        <tr><th>ota_0 余量</th><td>107,200 字节（2.56%）</td></tr>
+        <tr><th>sha256</th><td><code>91d386616043cdae0c11b1844e1d298319c0ba2c3050dbd9371fb9d977a24afd</code></td></tr>
       </table>
     </div>
   </section>
@@ -113,7 +113,7 @@
           </div>
           <p class="promo-cap">设置 → 连接与时间 → 坚果云同步</p>
         </div>
-        <ul class="promo-list"><li><b>阅读设置重做成三页签</b>：排版 / 翻页 / 手势抽屉，新增自动翻页、四边独立边距、阅读线、阅读显示与全屏沉浸；阅读设置文字全部抗锯齿并跟随系统字体。</li><li><b>章节题头自适应</b>：横竖屏与竖排统一左侧竖线题头（标题 = 阅读字号 + 6，章节序号 = 标题字号 - 4），长标题自动换行；章节开头有图片时使用原生标题样式，修复重复标题。</li><li><b>EPUB 脚注卡片</b>：点击正文脚注引用弹出注释卡片（超长省略号）；阅读统计热力图改为圆角矩形。</li><li><b>全屏阅读</b>：全屏非沉浸保留顶部状态栏（签名 / 时间 / 电量）与底部细进度条、章节名、全书百分比；沉浸模式只留进度线。</li><li><b>首页与系统界面</b>：书卡「本书已读」右对齐、标题「正在阅读」恢复；首页组件统一尺寸、点阵时钟 / 天气 / 热力图；列表书架每页九本并放大字号；主页 / 书架 / 文件 / 设置切换水波纹动效；手势动作扩到 19 项。</li><li><b>审计与稳定性</b>：1.16.69 全量审计修复 37 处（云同步退出保护、字体热重载、预渲染缓冲释放、网格书架按压、竖排划线 / 脚注禁用、边距与命中细节等）；1.16.70 设置写入与 OTA 安全收尾、行尾悬挂标点留白。</li></ul>
+        <ul class="promo-list"><li><b>深色模式静置防褪色</b>：深色（反色）模式静置时，每 10 分钟自动做一次整屏深色 GC16 复位（黑闪、无白闪），清掉深色底累积的残影、恢复墨色密度；手动全刷 / 切换明暗会重置计时，浅色模式不变。</li><li><b>设置界面切换压黑清残影</b>：点击进入下一级页面 / 子页，整屏推出成功后反色模式补一遍与阅读界面一致的压黑清残影（只压物理黑底、不驱动字形、无白闪）；水波纹切页及升级 / 在线字体 / 设备同步 / 触控校准页同样覆盖，浅色模式为空操作。</li></ul>
       </article>
 
       <article class="promo-card">
@@ -499,24 +499,24 @@
       设置、书库与阅读进度都不会被清空。</p>
     <div class="rb-table">
       <div class="rb-row rb-head"><span>版本</span><span>日期</span><span>说明</span><span>TF 卡升级镜像</span></div>
+      <div class="rb-row"><span>1.16.70</span><span>2026-12-15</span><span>阅读设置三页签 / 审计修复收尾（正式版）</span><span><a href="downloads/Pico-update-1.16.70.bin" download>4,090,640 字节</a><br><span class="rb-sha">sha256 2b7d3750b6f1…376c88f0</span></span></div>
       <div class="rb-row"><span>1.16.13</span><span>2026-12-07</span><span>坚果云同步修复 / 全刷默认 8 页（正式版）</span><span><a href="downloads/Pico-update-1.16.13.bin" download>3,900,640 字节</a><br><span class="rb-sha">sha256 ac70bbec6ff03853…9f01d1e5</span></span></div>
       <div class="rb-row"><span>1.16.7</span><span>2026-11-23</span><span>字间距与段间距、阅读线粗细（正式版）</span><span><a href="downloads/Pico-update-1.16.7.bin" download>3,845,632 字节</a><br><span class="rb-sha">sha256 f6c61ce13156aa3d…528e37b0</span></span></div>
       <div class="rb-row"><span>1.15.77</span><span>2026-11-14</span><span>蓝牙翻页器兼容性补丁</span><span><a href="downloads/Pico-update-1.15.77.bin" download>3,714,016 字节</a><br><span class="rb-sha">sha256 265720ec6d154f60…1c4374ed</span></span></div>
       <div class="rb-row"><span>1.15.72</span><span>2026-11-13</span><span>竖排阅读设置重启后丢失修复</span><span><a href="downloads/Pico-update-1.15.72.bin" download>3,712,992 字节</a><br><span class="rb-sha">sha256 5af05c65b7499dfb…8b0886</span></span></div>
-      <div class="rb-row"><span>1.15.71</span><span>2026-11-13</span><span>蓝牙翻页器连接修复</span><span><a href="downloads/Pico-update-1.15.71.bin" download>3,712,976 字节</a><br><span class="rb-sha">sha256 4c98b123ee22bd36…774c0d</span></span></div>
     </div>
-    <p class="hint">当前正式版 1.16.70 的镜像在下方「源码与完整资料」里。这张回退表随每次正式版发布
+    <p class="hint">当前正式版 1.16.72 的镜像在下方「源码与完整资料」里。这张回退表随每次正式版发布
       自动滚动更新，只保留最近 5 个版本；更早的版本请从对应版本的完整交接包里取。</p>
   </section>
 
   <section id="downloads-full">
     <h2>源码与完整资料</h2>
-    <p class="section-lead">页屿系统 1.16.70 正式版的<b>全部源码</b>、<b>升级文件</b>与<b>中文指南</b>也在本仓库里，
+    <p class="section-lead">页屿系统 1.16.72 正式版的<b>全部源码</b>、<b>升级文件</b>与<b>中文指南</b>也在本仓库里，
       点下面的链接直接下载；日常升级只需要 TF 卡镜像，完整交接包与源码压缩包供备份和二次开发使用。</p>
     <div class="downloads">
-      <a class="dl" href="downloads/Pico-update-1.16.70.bin" download>
-        <b>Pico-update-1.16.70.bin</b>
-        <small>TF 卡升级镜像 · 3,900,640 字节 · sha256 2b7d3750b6f1143c5a52070a6ff2c2126445ce8c07cab2ca2695376a376c88f0</small>
+      <a class="dl" href="downloads/Pico-update-1.16.72.bin" download>
+        <b>Pico-update-1.16.72.bin</b>
+        <small>TF 卡升级镜像 · 4,087,104 字节 · sha256 91d386616043cdae0c11b1844e1d298319c0ba2c3050dbd9371fb9d977a24afd</small>
       </a>
       <a class="dl" href="downloads/PageIsle-1.15.77-handover.zip" download>
         <b>PageIsle-1.15.77-handover.zip</b>
@@ -528,11 +528,11 @@
       </a>
       <a class="dl" href="downloads/使用说明.txt" download>
         <b>使用说明.txt</b>
-        <small>功能、设置与日常操作（1.16.70）</small>
+        <small>功能、设置与日常操作（1.16.72）</small>
       </a>
       <a class="dl" href="downloads/改版日志与刷机指南.md" download>
         <b>改版日志与刷机指南.md</b>
-        <small>每一版的改动与刷机步骤（含 1.54）</small>
+        <small>每一版的改动与刷机步骤（含 1.56）</small>
       </a>
       <a class="dl" href="downloads/变更清单-从原始版到最终版.md" download>
         <b>变更清单-从原始版到最终版.md</b>
@@ -556,8 +556,8 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px">
         <div style="border:1px solid #d8ccb2;border-radius:10px;padding:14px;background:#fbf8f0">
           <h3 style="margin:0 0 6px">Pico（原设备）</h3>
-          <p class="hint" style="margin:4px 0">页屿系统 1.16.70 · 4,090,640 字节 · 浏览器一键刷机</p>
-          <p style="font-size:12px;word-break:break-all;margin:4px 0">sha256 <code>2b7d3750b6f1143c5a52070a6ff2c2126445ce8c07cab2ca2695376a376c88f0</code></p>
+          <p class="hint" style="margin:4px 0">页屿系统 1.16.72 · 4,087,104 字节 · 浏览器一键刷机</p>
+          <p style="font-size:12px;word-break:break-all;margin:4px 0">sha256 <code>91d386616043cdae0c11b1844e1d298319c0ba2c3050dbd9371fb9d977a24afd</code></p>
           <p style="margin:10px 0 0"><a class="flash-btn" style="display:inline-block;text-decoration:none" href="beta/">进入 Pico 内测页</a></p>
         </div>
         <div style="border:1px solid #d8ccb2;border-radius:10px;padding:14px;background:#fbf8f0">
@@ -576,7 +576,7 @@
 
 <footer>
   <div class="wrap">
-    <p>页屿系统 1.16.70 · 2026-12-15 ｜ 页屿 PageIsle · 0.3.3-rc99 · 镜像 4,090,640 字节 · sha256 2b7d3750b6f1…376c88f0</p>
+    <p>页屿系统 1.16.72 · 2026-12-17 ｜ 页屿 PageIsle · 0.3.3-rc99 · 镜像 4,087,104 字节 · sha256 91d386616043…d977a24afd</p>
     <p>页面与固件由 mindreset 构建；esp-web-tools 与 esptool-js © Espressif Systems，Apache-2.0。</p>
     <p>代码仓库：<a href="https://github.com/aleksandrov-eink/pageisle" target="_blank" rel="noopener">github.com/aleksandrov-eink/pageisle</a> · 以仓库里的固件与校验值为准。</p>
   </div>
