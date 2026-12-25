@@ -1,0 +1,8 @@
+﻿# 构建输出与资产缓存（不入库）
+.asset-cache/
+_site/
+# 本地环境与临时文件
+*.log
+__pycache__/
+*.pyc
+.DS_Store

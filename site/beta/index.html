@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页屿 PageIsle 内测通道 · 刷机与功能介绍</title>
+<meta name="description" content="页屿 PageIsle 墨水屏阅读器固件：浏览器一键刷机（USB 有线），支持坚果云同步、Markdown 阅读、Obsidian 互通与手势配置。">
+<meta name="theme-color" content="#f6f2e7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="background:#2e5a45;color:#f6f2e7;padding:10px 16px;font-size:14px;text-align:center">内测通道 · 选择设备： <b>Pico（原设备）</b> ｜ <a style="color:#e8dcc0" href="metalio/">Metalio S31</a> ｜ <a style="color:#e8dcc0" href="../">回到正式版</a></div>
+
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">页屿 <span>PageIsle</span></div>
+    <nav>
+      <a href="#flash">刷机</a>
+      <a href="#features">功能介绍</a>
+      <a href="#downloads">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <p class="eyebrow">E-INK READER · RDP-G01-W · ESP32-S3</p>
+    <h1>页屿 <em>PageIsle</em></h1>
+    <p class="lead">为 684×1216 电子墨水屏打磨的阅读系统：坚果云同步、Markdown 排版阅读、Obsidian 互通、可配置手势。用一根 USB 线，在浏览器里直接刷入。</p>
+    <ul class="chips">
+      <li>坚果云同步</li><li>Markdown 阅读</li><li>Obsidian 互通</li><li>手势配置</li>
+      <li>自适应横竖屏</li><li>四档翻页</li><li>字级划线</li><li>八个特色功能</li>
+    </ul>
+  </section>
+
+  <section class="flash" id="flash">
+    <div class="card">
+      <h2>浏览器一键刷机（USB 有线）</h2>
+      <p class="sub">用 <b>电脑版 Chrome / Edge</b>，数据线连接设备即可。无需安装驱动工具，不占用本地文件。</p>
+
+      <div class="warn">
+        <b class="warn-title">⚠ 刷机确认框里不要勾选 “Erase device”</b>
+        点刷机后会出现一个英文确认框（Erase device）：<b>保持不勾选</b>，直接点 <b>Next</b>。
+        勾选它会整片擦除 Flash——设置、阅读记录、阅读统计全部清零（这一版早期页面就踩过这个坑）。
+      </div>
+
+      <label class="ack">
+        <input type="checkbox" id="erase-ack">
+        <span>我已知晓：刷机确认框里保持 <b>不勾选 Erase device</b>，直接点 Next。</span>
+      </label>
+
+      <esp-web-install-button manifest="firmware/manifest.json">
+        <button class="flash-btn" slot="activate" id="flash-btn" disabled>连接设备并刷机</button>
+        <span class="unsupported" slot="unsupported">当前浏览器不支持 Web Serial，请改用电脑版 Chrome 或 Edge（89 及以上）。</span>
+        <span class="not-allowed" slot="not-allowed">页面必须通过 HTTPS 或 localhost 打开才能刷机。</span>
+      </esp-web-install-button>
+
+      <p class="hint">刷入后设备会自动重启。若没有自动重启，长按电源键一次即可。请先关闭占用该串口的程序（如 <code>idf.py monitor</code>、串口助手）。</p>
+      <ul class="req">
+        <li>电脑版 <b>Chrome / Edge 89+</b>（不支持 Firefox / Safari / 手机浏览器）</li>
+        <li>一根<b>能传数据</b>的 USB 线（只供电的线不行）</li>
+        <li>页面地址是 <b>HTTPS</b> 或 <b>localhost</b>（GitHub Pages 默认满足）</li>
+        <li>设备：RDP-G01-W · ESP32-S3 · 16 MB flash</li>
+      </ul>
+      <p class="hint">按上一条操作（不勾 Erase device）时，刷机只写引导程序、分区表与应用镜像，
+        <b>设置与阅读记录保留</b>；TF 卡上的书、划线、字体、壁纸也不受影响。</p>
+      <p class="hint">日常升级其实更推荐下面的 <b>TF 卡本地升级</b>：完全不擦除，风险最低。</p>
+    </div>
+
+    <div class="card">
+      <h2>三步刷完</h2>
+      <ol class="steps">
+        <li><strong>连接设备</strong>：用能传数据的 USB 线接到电脑，设备保持开机即可（不用按 BOOT）。</li>
+        <li><strong>点按钮选串口</strong>：选设备对应的那一项（常见名字带 <code>USB JTAG</code> 或 <code>USB Serial</code>）；
+          之后出现的 <b>Erase device</b> 确认框里<b>不要勾选</b>，直接点 <b>Next</b>。</li>
+        <li><strong>等进度走完</strong>：写入约 4.2 MB；完成后设备重启，进入锁屏界面。之后可在「设置 → 升级和恢复 → 更新说明」里看到本版条目。</li>
+      </ol>
+
+      <h2 style="margin-top:26px">固件信息</h2>
+      <table class="meta">
+        <tr><th>系统名</th><td>页屿 PageIsle 内测版</td></tr>
+        <tr><th>版本号</th><td>1.16.80 内测版</td></tr>
+        <tr><th>应用镜像</th><td>4,172,432 字节</td></tr>
+        <tr><th>ota_0 余量</th><td>21,872 字节（0.52%）</td></tr>
+        <tr><th>sha256</th><td><code>b5f714815666e8761668de6140dde0715bf80c9896908fa08faf116ff57b1954</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>内测版 1.16.80</h2>
+    <p class="section-lead">内测版用于验证最新修复与新功能；日常使用请回到 <a href="../">正式版页面</a>。本版只包含以下变化（旧版历史宣传已移除，完整变更见 docs）。</p>
+    <div class="cards">
+      <article class="promo-card">
+        <h3>繁体界面缺字 / 黑框修复</h3>
+        <p class="promo-sub">TTF 缺字逐字回退内置字形，不再画 .notdef</p>
+        <ul class="promo-list">
+          <li>系统字体缺少某字时，自动改用内置字形绘制，不再出现黑框或空白。</li>
+          <li>修复槽位文本覆盖判断误用当前字体的缺陷；内置字体补齐界面所需繁体字形。</li>
+        </ul>
+      </article>
+      <article class="promo-card">
+        <h3>词典：生词本 + 字幕例句</h3>
+        <p class="promo-sub">离线 ECDICT 词典 · TF 卡 /sdcard/dict/dict.tsv</p>
+        <ul class="promo-list">
+          <li>查词结果页直接加入生词本；词典首页提供生词本入口，可查词与删除。</li>
+          <li>词性释义自动分行；字幕例句扩充至一万条以上（OpenSubtitles 匹配）。</li>
+        </ul>
+      </article>
+    </div>
+    <p class="section-lead">历史版本宣传与旧文档以 <a href="../docs/改版日志与刷机指南.md">正式版改版日志</a> 为准。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>点按钮没有反应 / 提示不支持</summary>
+      <p>Web Serial 只在电脑版 Chrome、Edge（89+）以及 localhost / HTTPS 页面可用；Firefox、Safari、微信内置浏览器、手机浏览器都不支持。请把页面放在 https 地址（例如 GitHub Pages）或本机 <code>python -m http.server</code> 的 localhost 上打开。</p>
+    </details>
+    <details>
+      <summary>串口列表里找不到设备</summary>
+      <p>先在系统设备管理器里确认能看到 <code>USB JTAG/serial debug unit</code>（或 COM 口）；换一根能传数据的 USB 线；确认设备已开机。Windows 上个别机器需要允许浏览器访问串口设备。</p>
+    </details>
+    <details>
+      <summary>刷机会不会清空我的书和设置？</summary>
+      <p>按正常流程不会。刷写只覆盖引导程序、分区表、应用镜像和 OTA 元数据；书架文件在 TF 卡上，设置与阅读记录在 NVS 数据分区，都不会被动到。<b>唯一会清空的情况</b>是在 <code>Erase device</code> 确认框里勾选了擦除——那会整片擦掉 Flash。</p>
+    </details>
+    <details>
+      <summary>已经不小心勾了 Erase device，记录丢了怎么办？</summary>
+      <p><b>能恢复的</b>：如果你之前在 设置 → 升级和恢复 → 保存与恢复 里保存过配置到 TF 卡（文件 <code>Pico-settings.backup</code> 在 TF 卡根目录），刷完后进同一个页面点「从 TF 卡恢复配置」，设置与阅读记录会回来。<br>
+      <b>本来就没丢的</b>：TF 卡上的书、划线（<code>.readpico</code>）、字体、壁纸都还在，重新选一下字体/壁纸就能恢复外观。<br>
+      <b>找不回的</b>：没有备份时，NVS 里的阅读进度、阅读时长统计、锁屏密码、Wi-Fi 密码、手势与按键映射会被清零，只能重设；另外内置存储 <code>/flash/books</code> 里的书也会随内部 FAT 分区一起被擦掉（TF 卡上的书不受影响）。</p>
+    </details>
+    <details>
+      <summary>提示串口被占用 / 打不开端口</summary>
+      <p>先关掉可能占用同一个串口的程序：<code>idf.py monitor</code>、串口助手、Arduino IDE 串口监视器、厂商刷机工具等，等几秒再点刷机。同一个浏览器标签页里重复刷机时，先让上一次连接断开（拔插一次数据线也可以）。</p>
+    </details>
+    <details>
+      <summary>Windows 上需要装驱动吗？</summary>
+      <p>设备是 ESP32-S3 的 USB-Serial-JTAG，Windows 10/11 会自动装好 <code>usbser</code>，一般不需要额外驱动。如果设备管理器里是黄色感叹号，重新插拔一次或换一个 USB 口（不要用只供电的集线器）。</p>
+    </details>
+    <details>
+      <summary>怎么确认刷进去了、是这一版？</summary>
+      <p>刷完开机后：设置 → 升级和恢复 → 更新说明，确认版本为 1.16.80；也可对照本页 sha256 与固件校验值。</p>
+    </details>
+    <details>
+      <summary>刷到一半失败 / 断线了怎么办</summary>
+      <p>设备此时停在引导模式，重新连接再刷一次即可；重复刷同一份固件没有副作用。若设备反复重启，用 TF 卡升级方式兜底。</p>
+    </details>
+    <details>
+      <summary>怎么回退到上一版？</summary>
+      <p>和刷机一样：把上一版的 <code>.bin</code> 放 TF 卡根目录用本地升级，或用本页的刷机按钮刷入上一版镜像。分区布局没有变，回退不需要改引导程序。</p>
+    </details>
+    <details>
+      <summary>Markdown 里的图片为什么不显示？</summary>
+      <p>这一版 Markdown 只排版文字与结构，图片引用会显示成 <code>[图] alt</code> 占位；Obsidian 插件附带的 <code>attachments/</code> 目录也不会被下载。图文混排仍在 EPUB 阅读里完整支持。</p>
+    </details>
+  </section>
+
+  <section id="about">
+    <h2>关于这个页面</h2>
+    <p class="section-lead">本页是纯静态站点，可以整份放进 GitHub Pages：刷机能力来自开源的 <a href="https://github.com/esphome/esp-web-tools" target="_blank" rel="noopener">esp-web-tools</a>（Apache-2.0，本仓库内已内置，不依赖任何 CDN）。页面本身不收集任何数据，串口通信只在你的浏览器与设备之间发生。</p>
+    <p class="section-lead">固件基于上游 <b>kiikoread 0.3.3-rc99</b> 做应用层定制，分区表、引导程序、OTA 元数据布局与官方一致，未改动。仓库原创代码与脚本按 MIT 发布；固件基于上游 kiikoread 0.3.3-rc99 定制，第三方组件与字体许可见 THIRD_PARTY_NOTICES.md。刷机有风险，请自行确认版本与设备型号（RDP-G01-W / ESP32-S3 / 16 MB flash）。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>页屿 PageIsle · 1.16.80 内测版 · 镜像 4,172,432 字节 · sha256 b5f714815666e8…7b1954</p>
+    <p>页面与固件由 mindreset 构建；esp-web-tools 与 esptool-js © Espressif Systems，Apache-2.0。</p>
+    <p>代码仓库：<a href="https://github.com/aleksandrov-eink/pageisle" target="_blank" rel="noopener">github.com/aleksandrov-eink/pageisle</a> · 以仓库里的固件与校验值为准。</p>
+  </div>
+</footer>
+
+<script type="module" src="web-flasher/install-button.js"></script>
+<script>
+/* 安全闸：不认识“不要勾选 Erase device”之前，刷机按钮保持禁用，避免再次误擦。 */
+(function () {
+  var ack = document.getElementById('erase-ack');
+  var btn = document.getElementById('flash-btn');
+  if (!ack || !btn) return;
+  var sync = function () { btn.disabled = !ack.checked; };
+  ack.addEventListener('change', sync);
+  sync();
+})();
+</script>
+<script>
+// 复制 sha256：右上角小按钮的替代，点哈希即可复制。
+document.querySelectorAll('code').forEach(function (el) {
+  el.style.cursor = 'copy';
+  el.title = '点击复制';
+  el.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(el.textContent || '').then(function () {
+      var old = el.textContent;
+      el.textContent = '已复制';
+      setTimeout(function () { el.textContent = old; }, 900);
+    });
+  });
+});
+</script>
+</body>
+</html>

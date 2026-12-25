@@ -1,0 +1,28 @@
+{
+  "name": "页屿 PageIsle 内测版 · Metalio S31（1.24.5 只补两项：WiFi 初始化按内存分档，修「扫描没有完成」；关机开机立刻长振一次提示正在开机。音乐播放器 / 特色功能 / 设置上下翻页 / 翻页波形全部沿用本树原样，不再动另一条产品线的动画与底栏）",
+  "version": "1.24.5",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S31",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 8192
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 53248
+        },
+        {
+          "path": "firmware.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
