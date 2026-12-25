@@ -1,4 +1,4 @@
-﻿MIT License — PageIsle site, tooling and documentation
+﻿MIT License
 
 Copyright (c) 2026 aleksandrov-eink and PageIsle contributors
 
@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-NOTE: This license applies to the original site pages, build/validation
-scripts and documentation authored in this repository. Firmware images are
-based on the upstream kiikoread project (Apache-2.0) and are not a clean-room
-implementation; third-party components keep their own licenses (see
-THIRD_PARTY_NOTICES.md and LICENSES/).
